@@ -1,0 +1,35 @@
+Y75 V2117 Stable Temporary Root — Notices
+=========================================
+
+AI-assisted work
+----------------
+The device-specific adaptation, helper-lifetime patch, verification scripts
+and documentation in this repository were produced with AI assistance
+(OpenCode / Hy4.1 flash) on the owner's authorized vivo Y75 V2117.
+This is not a human line-by-line audited production security tool.
+Review all source, target offsets, timing assumptions and hashes before use.
+
+Licensing
+---------
+This repository's original documentation and scripts are licensed under the
+Apache License, Version 2.0 (see LICENSE). See CONTRIBUTING.md for the
+authorized-device and no-payload publication policy.
+
+Third-party components and references
+-------------------------------------
+- CVE-2026-43499 / GhostLock futex PI UAF family: upstream security research
+  and device ports (see companion repo
+  https://github.com/DeveshTone/vivo-y75-v2117-ghostlock).
+- KernelSnitch / futex hash research: upstream KernelSnitch project.
+- PerfMTK v17.3 and PerfMTK Manager: JUANIMAN
+  (https://github.com/JUANIMAN/PerfMTK). Only configuration and verified
+  effective values are documented here; no PerfMTK binaries are included.
+- Encore Tweaks: Rem01Gaming (comparison research only, not installed).
+- Shizuku / rish: RikkaApps (transport only, installed separately by user).
+- Android NDK / Bionic rootclient and aarch64-linux-gnu-gcc toolchain used
+  for local builds and verification.
+- Linux man-pages setsid(2), signal(7) used as daemon-detach references.
+
+No prebuilt exploit payload (payload/y75_full) or full rootkit zip is
+published in this repository; only scripts, Termux clients, documentation
+and SHA-256 hashes are tracked.
