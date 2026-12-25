@@ -18,8 +18,7 @@ authorized-device and no-payload publication policy.
 Third-party components and references
 -------------------------------------
 - CVE-2026-43499 / GhostLock futex PI UAF family: upstream security research
-  and device ports (see companion repo
-  https://github.com/DeveshTone/vivo-y75-v2117-ghostlock).
+  and device ports.
 - KernelSnitch / futex hash research: upstream KernelSnitch project.
 - Shizuku / rish: RikkaApps (transport only, installed separately by user).
 - Android NDK / Bionic rootclient and aarch64-linux-gnu-gcc toolchain used
