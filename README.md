@@ -15,19 +15,26 @@
 > SHA-256 hashes are kept here.
 
 Companion research repo: [vivo-y75-v2117-ghostlock](https://github.com/DeveshTone/vivo-y75-v2117-ghostlock)
-(gates, offsets, closed roads, Mali lead). This repo is the **daily-use root
-kit and its stable checkpoint**.
+(early read-only gates, offsets, closed futex-overlay road, Mali lead). **That
+repo describes the pre-root research phase and is not the working root kit** —
+its "closed" status applies to the older `38.21.2` futex-overlay path, not to
+the final root achieved on `38.21.9`. This repo is the **device-specific
+daily-use temporary root kit, stable checkpoint, firmware provenance and
+stability record**.
 
 ## Table of Contents
 
 - [TL;DR](#tldr)
 - [Device](#device)
+- [Official firmware provenance (OTA handoff)](#official-firmware-provenance-ota-handoff)
+- [Kernel configuration and target constants](#kernel-configuration-and-target-constants)
 - [How the root works](#how-the-root-works)
 - [Stable checkpoint 2026-12-25 (helper detach fix)](#stable-checkpoint-2026-12-25-helper-detach-fix)
 - [Install and daily use](#install-and-daily-use)
 - [Selective SELinux Enforcing](#selective-selinux-enforcing)
 - [Paired PerfMTK daily/gaming setup](#paired-perfmtk-dailygaming-setup)
-- [Safety limits and honest caveats](#safety-limits-and-honest-caveats)
+- [Safety categories, limits and honest caveats](#safety-categories-limits-and-honest-caveats)
+- [Research timeline](#research-timeline)
 - [Repository layout](#repository-layout)
 - [Credits and License](#credits-and-license)
 
@@ -55,6 +62,51 @@ Fingerprinted live (authorized USB debugging / Shizuku shell):
 | Android | 13 (SDK 33) |
 | Bootloader | Locked; no unlock path used |
 | Root lifetime | RAM-only; cleared by manual reboot |
+
+## Official firmware provenance (OTA handoff)
+
+No public mirror hosted `PD2150F_EX_A_38.21.9` (mirrors stopped at `38.21.2`).
+The official full block OTA ZIP was therefore retrieved **read-only** from
+vivo's own global update service (`sysupgrade-api.vivoglobal.com`,
+`vgc/v2/getVgcAndPatch.do?` with AES `jvq_param=` and `/pk/redirPost.do`),
+using `isFull=0` from baseline `38.13.6`:
+
+- CDN: `https://in-sysup-ltdl.vivoglobal.com/upgrade/upload/UpdateFiles/20260902180439c9ac2d76eb9e3f83706375fe2d4078a0.zip`
+- Size: `4888240015` bytes (~4.55 GiB); SHA-256:
+  `2ff7a29574d738e1842fdef196d8c5462d1c51e5bd1d4af4992986e4e4965f93`
+- MD5 / CDN ETag: `bb52c31211736bb8487fab3d8d4f3102`
+- ZIP metadata verified over HTTP `Range` reads: `package-type=full`,
+  `ota-type=BLOCK`, `post-version=PD2150F_EX_A_38.21.9`,
+  `post-build=vivo/2116/2116:13/TP1A.220624.014/compiler09011945:user/release-keys`,
+  `post-security_patch=2024-11-01`.
+- Three incremental patches to `38.21.9` (from `38.21.2`, `38.19.5`,
+  `38.17.2`) and the complete `retcode 210` ("no update") diagnosis are
+  recorded in [OEM_OTA_FIRMWARE_HANDOFF.md](docs/OEM_OTA_FIRMWARE_HANDOFF.md).
+- Device `/oem/etc/domains/com.bbk.updater` confirms
+  `Updater_ServerAddressEx_key=sysupgrade-api.vivoglobal.com` (the China host
+  `sysupgrade.vivo.com.cn` returns `210`). IMEI/SN placeholders were accepted
+  by the server when `swVer` matched a valid upgrade path. No flashing was
+  performed.
+
+## Kernel configuration and target constants
+
+Kernel `4.14.186-gc22a764f2-dirty` has `CONFIG_FUTEX_PI=y`,
+`CONFIG_RT_MUTEXES=y`, `CONFIG_PREEMPT=y`, `CONFIG_KALLSYMS_ALL=y`,
+`CONFIG_SECURITY_SELINUX=y`, `CONFIG_STRICT_KERNEL_RWX=y`,
+`CONFIG_UCLAMP_TASK=y` (though PerfMTK uclamp reports unsupported on this
+build). Canonical symbols are derived from `symbols/vmlinux_389.elf` and
+`symbols/offsets_389.json` (kept off GitHub):
+
+- `KIMAGE_TEXT_BASE = 0xffffff8008080000`
+- `INIT_TASK_OFF = 0x23bbdc0`, `INIT_CRED_OFF = 0x23cc3b0`,
+  `INIT_MM_OFF = 0x2433d68`
+- `SELINUX_STATE_OFF = 0x1918318`, `MODPROBE_PATH_OFF = 0x23cc9a0`
+- `task_struct.cred = +0x640`, `task_struct.real_cred = +0x808`
+- `sizeof(mm_struct) = 0x370`, mm slab order 3, `PSELECT_WAITER_WORD_SHIFT = 6`
+- KASLR slide is re-leaked each boot via `perf`; nothing is hardcoded.
+
+Full table and Category A/B/C safety boundaries:
+[DEVICE_AND_TARGET.md](docs/DEVICE_AND_TARGET.md).
 
 ## How the root works
 
@@ -206,7 +258,17 @@ installed: it requires a Magisk/KernelSU/APatch boot module and forces
 poorer fit for a RAM-only root on Helio G96. Details:
 [PERFMTK_DAILY_PROFILES.md](docs/PERFMTK_DAILY_PROFILES.md).
 
-## Safety limits and honest caveats
+## Safety categories, limits and honest caveats
+
+Following the convention of other device-specific temp-root repos:
+
+| Category | Description | Examples in this project |
+| :--- | :--- | :--- |
+| **A — read-only** | No CVE trigger, no kernel write | `adb getprop`, `/proc/config.gz`, `dmesg`, HTTP `Range` reads of the official OTA ZIP, `perfmtk -s` |
+| **B — host-only check** | Pure computation on PC | SHA-256 verification, ELF/kallsyms parsing, disassembly |
+| **C — active exploit** | Triggers CVE-2026-43499 and writes kernel memory | `y75_full permmap`, `y75_full credswap`, `rootme.sh` / `starter.sh` |
+
+
 
 - Do not kill `y75_full permmap` or `y75_full credswap` processes; they pin
   the fake permissive map and dangling PI waiter stacks until reboot.
@@ -220,6 +282,15 @@ poorer fit for a RAM-only root on Helio G96. Details:
   `compaction_proactiveness`, PowerHook (Android 14+ AIDL only),
   `proc_connector`, DRAM frequency, >60 Hz display.
 
+## Research timeline
+
+Dec 18 gates 6a/6b (read primitive, keeper SIGHUP fix) and Gate 7 NO-GO → Dec 19
+first stable confined uid-0 → Dec 20–21 Termux/Shizuku Phase A → Dec 22 direct
+`init_cred` graft + `Y75_LINGER` + targeted permissive map → Dec 23 root with
+`Enforcing` and Termux `su` (build `25260419…`) → Dec 25 helper detach fix,
+device cleanup, official OTA handoff and this documented checkpoint. Full table:
+[RESEARCH_TIMELINE.md](docs/RESEARCH_TIMELINE.md).
+
 ## Repository layout
 
 ```
@@ -227,10 +298,13 @@ README.md                                  # this map
 LICENSE                                    # Apache-2.0
 CONTRIBUTING.md                            # authorized-device policy
 docs/
+  OEM_OTA_FIRMWARE_HANDOFF.md              # official vivo OTA retrieval + 210 diagnosis
+  DEVICE_AND_TARGET.md                     # fingerprint, kconfig, target constants, A/B/C
   STABLE_CHECKPOINT_20261225.md            # checkpoint, patch, evidence, soak
-  TERMUX_SHIZUKU_SETUP.md                  # Termux + rish/Shizuku daily flow
   STABILITY_RESEARCH.md                    # local stability rules and history
+  TERMUX_SHIZUKU_SETUP.md                  # Termux + rish/Shizuku daily flow
   PERFMTK_DAILY_PROFILES.md                # profile values, IPC, Encore compare
+  RESEARCH_TIMELINE.md                     # dated milestones
 checkpoints/20261225_STABLE/
   MANIFEST.txt                             # hashes and verified boot state
   VERSION
