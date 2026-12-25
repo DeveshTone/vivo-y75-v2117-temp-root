@@ -2,7 +2,7 @@
 
 [![Device](https://img.shields.io/badge/device-V2117%20PD2150F--EX-blue)](docs/DEVICE_AND_TARGET.md)
 [![Kernel](https://img.shields.io/badge/kernel-4.14.186--gc22a764f2--dirty-green)](docs/DEVICE_AND_TARGET.md)
-[![Build](https://img.shields.io/badge/build-PD2150F__EX__A__38.21.9-orange)](docs/OEM_OTA_FIRMWARE_HANDOFF.md)
+[![Build](https://img.shields.io/badge/build-PD2150F__EX__A__38.21.9-orange)](docs/FIRMWARE_RETRIEVAL_GUIDE.md)
 [![Checkpoint](https://img.shields.io/badge/checkpoint-2026--12--25--stable-brightgreen)](docs/STABLE_CHECKPOINT_20261225.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
@@ -30,7 +30,7 @@ Patched source, target definitions, zlib and prebuilt `payload/y75_full` are inc
 | Artifact | SHA-256 |
 | :--- | :--- |
 | `payload/y75_full` | `01f287e591744389c317f64392743ed090a34035cd849ff2fb58e15541c49e42` |
-| `dist/y75_rootkit_20261225_stable.zip` | `ea10e3e7a2055fd4a35497fe472a707b62097c655db58b68fd00944a4d52eca7` |
+| `packages/y75_rootkit_20261225_stable.zip` | `ea10e3e7a2055fd4a35497fe472a707b62097c655db58b68fd00944a4d52eca7` |
 
 ## Run (Termux + Shizuku)
 
@@ -57,7 +57,7 @@ Verified on boot `8860e919…`: anchor PID `10276` uid 0, own session, `SigIgn=0
 
 | Document | Contents |
 | :--- | :--- |
-| [OEM OTA handoff](docs/OEM_OTA_FIRMWARE_HANDOFF.md) | Official vivo OTA URL, hashes, 3 deltas, `retcode 210` diagnosis |
+| [Firmware retrieval guide](docs/FIRMWARE_RETRIEVAL_GUIDE.md) | Official vivo OTA URL, hashes, 3 deltas, `retcode 210` diagnosis |
 | [Device and target](docs/DEVICE_AND_TARGET.md) | Fingerprint, kconfig, `target.h` constants, A/B/C safety categories |
 | [Stable checkpoint](docs/STABLE_CHECKPOINT_20261225.md) | Exact diff, hashes, live evidence, soak criteria |
 | [Stability research](docs/STABILITY_RESEARCH.md) | Local stability rules and dangling kernel state |
@@ -72,8 +72,8 @@ src/                          Patched source
 targets/y75_389/              Device-specific target constants
 third_party/zlib/             Cross-built static zlib
 payload/y75_full              Prebuilt payload (01f287e5…)
-dist/*.zip                    Official install zip
-checkpoints/20261225_STABLE/  Installer, scripts, Termux clients
+packages/*.zip                Official install zip
+checkpoints/20261225_STABLE/  Installer, scripts, Termux clients, payload
 docs/                         Documentation
 tools/                        Reproducible build and hash checks
 ```
