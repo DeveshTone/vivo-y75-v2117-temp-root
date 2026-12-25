@@ -18,6 +18,10 @@ checkpoint**. Early read-only research history lives in the companion
 repo; that repo's "closed" status refers to the older `38.21.2` futex-overlay
 path, not to the final root on `38.21.9`.
 
+**Status:** <kbd>Tested</kbd> — `V2117 / PD2150F_EX` · `PD2150F_EX_A_38.21.9` ·
+`4.14.186-gc22a764f2-dirty` · GhostLock `CVE-2026-43499` · `uid=0` root shell
+with SELinux `Enforcing` (targeted permissive), RAM-only.
+
 ## Disclaimer
 
 For **authorized security research and educational purposes only**. Do not run
@@ -29,8 +33,8 @@ share IMEIs or serial numbers when reporting results.
 ## AI-assisted adaptation
 
 This adaptation, the helper-lifetime fix, verification scripts and
-documentation were **AI-assisted** (OpenCode / Hy4.1 flash, with local
-research, `/proc` and `dmesg` evidence). This is **not** a human line-by-line
+documentation were **AI-assisted** (OpenCode, with local research, `/proc`
+and `dmesg` evidence). This is **not** a human line-by-line
 audited production security tool. Review the source, target offsets and
 timing assumptions before running it; firmware-specific code can fail or
 panic on a different build. Every result in this repo was measured on the
@@ -117,8 +121,7 @@ targeted permissive; root `dmesg` 0 panic/oops/BUG lines; pstore unchanged;
 | [docs/STABLE_CHECKPOINT_20261225.md](docs/STABLE_CHECKPOINT_20261225.md) | Failure diagnosis, exact patch, hashes, live evidence, soak |
 | [docs/STABILITY_RESEARCH.md](docs/STABILITY_RESEARCH.md) | Local stability rules, dangling kernel state, one-attempt-per-boot |
 | [docs/TERMUX_SHIZUKU_SETUP.md](docs/TERMUX_SHIZUKU_SETUP.md) | Termux/rish/Shizuku install and daily commands |
-| [docs/PERFMTK_DAILY_PROFILES.md](docs/PERFMTK_DAILY_PROFILES.md) | PerfMTK profile values, Manager IPC without `su`, Encore comparison |
-| [docs/RESEARCH_TIMELINE.md](docs/RESEARCH_TIMELINE.md) | Dated milestones from Gate 6a/6b to this checkpoint |
+| [docs/RESEARCH_TIMELINE.md](docs/RESEARCH_TIMELINE.md) | Dated milestones from official OTA retrieval to stable checkpoint |
 | [checkpoints/20261225_STABLE/MANIFEST.txt](checkpoints/20261225_STABLE/MANIFEST.txt) | SHA-256 manifest and verified boot state |
 
 ## Repository layout
@@ -139,7 +142,6 @@ tools/                             # build.sh, verify_hashes.sh
 
 **Apache-2.0** (see [LICENSE](LICENSE)); third-party notices and the
 AI-assistance statement are in [NOTICE](NOTICE). Upstream CVE-2026-43499 /
-GhostLock research, PerfMTK v17.3 (JUANIMAN) and Encore Tweaks (Rem01Gaming,
-comparison only) are acknowledged; see
+GhostLock research is acknowledged; see
 [vivo-y75-v2117-ghostlock](https://github.com/DeveshTone/vivo-y75-v2117-ghostlock)
 for the earlier research record.

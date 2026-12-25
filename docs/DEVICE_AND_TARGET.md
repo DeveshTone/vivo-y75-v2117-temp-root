@@ -26,7 +26,7 @@ obtained read-only from vivo's global update service — see
 | `CONFIG_FUTEX_PI` | `y` | PI futex required by CVE-2026-43499 path |
 | `CONFIG_RT_MUTEXES` | `y` | `rt_mutex_waiter` / `f_pi_chain` objects |
 | `CONFIG_PREEMPT` | `y` | preemptible kernel, waiter-stack reuse window |
-| `CONFIG_UCLAMP_TASK` | `y` | compiled in, but PerfMTK `UCLAMP_TOP_APP` reports unsupported here |
+| `CONFIG_UCLAMP_TASK` | `y` | compiled in; uclamp is not used by this root kit |
 | `CONFIG_KALLSYMS` / `CONFIG_KALLSYMS_ALL` | `y` / `y` | symbol extraction from `vmlinux` |
 | `CONFIG_KPROBES` | `y` | kernel research capability |
 | `CONFIG_MODULES` / `CONFIG_MODVERSIONS` | `y` / `y` | module load present but no KernelSU LKM is loaded |
@@ -81,7 +81,7 @@ Struct facts verified for this kernel:
 
 | Category | Description | Example |
 | :--- | :--- | :--- |
-| **A — read-only** | No CVE trigger, no kernel write | `adb getprop`, `/proc/config.gz`, `dmesg`, HTTP `Range` reads of the official OTA ZIP, `perfmtk -s` |
+| **A — read-only** | No CVE trigger, no kernel write | `adb getprop`, `/proc/config.gz`, `dmesg`, HTTP `Range` reads of the official OTA ZIP |
 | **B — host-only algorithm check** | Pure computation on the PC | hash verification, ELF/symbol parsing, unit tests |
 | **C — active exploit** | Triggers CVE-2026-43499 and writes kernel memory | `y75_full credswap`, `y75_full permmap`; authorized device only, one attempt per boot |
 

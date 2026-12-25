@@ -29,9 +29,9 @@ never-exit supervisor loop on the anchor. See
   `pi_blocked_on` stack pointers stay valid (`RESUME_HERE.md:1862-1864`).
 - The fake SELinux `permissive_map` pointer points into a userspace skb page
   pinned by 2 `permmap` holder processes; killing them or letting the page be
-  reclaimed can crash the kernel (`PERFMTK_KSU_DEEP.md` §6.1, `TERMUX.md:93`:
-  "The two permmap holder processes must stay alive until reboot; do not kill
-  `y75_full permmap`").
+  reclaimed can crash the kernel (`RESUME_HERE.md:1863-1864, 1888`,
+  `TERMUX.md:93`: "The two permmap holder processes must stay alive until
+  reboot; do not kill `y75_full permmap`").
 - The anchor holds a grafted root credential copied from `init_cred` without an
   incremented usage count (`PLAN_IMPROVEMENTS.md:274`, I-04); it is supervised
   to never exit and OOM-protected by `rootd_protect()`.

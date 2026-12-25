@@ -5,7 +5,7 @@ AI-assisted work
 ----------------
 The device-specific adaptation, helper-lifetime patch, verification scripts
 and documentation in this repository were produced with AI assistance
-(OpenCode / Hy4.1 flash) on the owner's authorized vivo Y75 V2117.
+(OpenCode) on the owner's authorized vivo Y75 V2117.
 This is not a human line-by-line audited production security tool.
 Review all source, target offsets, timing assumptions and hashes before use.
 
@@ -21,10 +21,6 @@ Third-party components and references
   and device ports (see companion repo
   https://github.com/DeveshTone/vivo-y75-v2117-ghostlock).
 - KernelSnitch / futex hash research: upstream KernelSnitch project.
-- PerfMTK v17.3 and PerfMTK Manager: JUANIMAN
-  (https://github.com/JUANIMAN/PerfMTK). Only configuration and verified
-  effective values are documented here; no PerfMTK binaries are included.
-- Encore Tweaks: Rem01Gaming (comparison research only, not installed).
 - Shizuku / rish: RikkaApps (transport only, installed separately by user).
 - Android NDK / Bionic rootclient and aarch64-linux-gnu-gcc toolchain used
   for local builds and verification.
