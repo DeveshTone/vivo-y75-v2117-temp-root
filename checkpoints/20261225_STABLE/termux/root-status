@@ -1,0 +1,80 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# root-status - plain status check for the RAM-only root helper (no root needed).
+L=/data/local/tmp
+B=$L/y75_full
+PREFIX=${PREFIX:-/data/data/com.termux/files/usr}
+SU=$PREFIX/bin/su
+BOOT=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
+PREV=$(cat $L/rootme_bootid 2>/dev/null)
+
+echo "boot_id: ${BOOT:-unknown}"
+
+if [ -n "$BOOT" ] && [ "$PREV" = "$BOOT" ]; then
+  echo "attempt lock: already tried this boot"
+else
+  echo "attempt lock: not tried this boot"
+fi
+
+if [ -f "$L/root_ok" ]; then
+  if [ -n "$BOOT" ] && grep -qx "boot_id=$BOOT" "$L/root_ok" 2>/dev/null; then
+    echo "root_ok marker: matches this boot"
+  else
+    echo "root_ok marker: from another boot (stale)"
+  fi
+else
+  echo "root_ok marker: missing"
+fi
+
+if [ -S "$L/rootd.sock" ]; then
+  echo "socket: present"
+else
+  echo "socket: missing"
+fi
+
+LIVE=0
+if [ -x "$SU" ] && [ -S "$L/rootd.sock" ]; then
+  if command -v timeout >/dev/null 2>&1; then
+    out=$(timeout 10 "$SU" -c 'printf ROOTD_PROBE' 2>/dev/null)
+  else
+    out=$("$SU" -c 'printf ROOTD_PROBE' 2>/dev/null)
+  fi
+  [ "$out" = "ROOTD_PROBE" ] && LIVE=1
+fi
+
+if [ -f "$L/allowed_uids" ]; then
+  echo "allowed_uids: $(tr '\n' ' ' < "$L/allowed_uids" 2>/dev/null)"
+else
+  echo "allowed_uids: missing"
+fi
+if [ -f "$L/su_policy" ]; then
+  echo "su_policy (root-only, may be unreadable here):"
+  cat "$L/su_policy" 2>/dev/null || echo "(unreadable without root; use: root-policy list)"
+fi
+
+echo "your uid: $(id -u 2>/dev/null)"
+if [ -r /sys/fs/selinux/enforce ]; then
+  echo "selinux enforce file: $(cat /sys/fs/selinux/enforce 2>/dev/null) (getenforce: $(/system/bin/getenforce 2>/dev/null))"
+else
+  echo "selinux enforce file: unreadable (getenforce: $(/system/bin/getenforce 2>/dev/null))"
+fi
+
+echo "y75_full processes (do not kill these pids):"
+LIST=$(ps -A -o pid,ppid,uid,args 2>/dev/null | grep '[y]75_full')
+if [ -n "$LIST" ]; then
+  echo "$LIST"
+else
+  echo "(none visible)"
+fi
+
+if [ "$LIVE" = "1" ]; then
+  echo "root helper: LIVE"
+  echo "next: use: root"
+  exit 0
+fi
+echo "root helper: NOT RUNNING"
+if [ -n "$BOOT" ] && [ "$PREV" = "$BOOT" ]; then
+  echo "next: reboot the phone before trying root again"
+else
+  echo "next: run: root (needs Shizuku running)"
+fi
+exit 1

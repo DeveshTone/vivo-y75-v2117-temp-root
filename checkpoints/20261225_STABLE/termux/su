@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Y75 su for Termux: talks to the RAM-only root helper on /data/local/tmp/rootd.sock.
+# rootclient is built with the Android NDK (Bionic), so it runs under the
+# Termux app seccomp filter (static glibc binaries die with SIGSYS there).
+# The Termux uid must be in /data/local/tmp/allowed_uids (rootme.sh adds it).
+unset LD_LIBRARY_PATH LD_PRELOAD
+exec /data/data/com.termux/files/usr/bin/rootclient "$@"

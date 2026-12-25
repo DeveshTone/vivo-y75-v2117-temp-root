@@ -1,0 +1,19 @@
+#!/data/data/com.termux/files/usr/bin/sh
+cat <<'EOF'
+Y75 temporary root (RAM-only, gone on reboot)
+
+  root          Interactive root shell (needs Shizuku once per boot; one
+                attempt per boot; if an attempt misses, reboot before retry)
+  root-status   Show helper/boot-id/attempt-lock/process status (no root)
+  root-policy   Which app uids may use su: list | allow UID | deny UID
+                (needs the helper; default is deny)
+  su [-h]       Interactive root shell (alias of root via the helper)
+  su -c CMD     Run CMD once and return its exit status
+  su -h -c CMD  Same in shell domain (runcon u:r:shell:s0; for pm/settings/
+                binder calls)
+  root-help     This text
+
+Notes:
+- Do not kill y75_full permmap holder processes; reboot clears everything.
+- SELinux is permissive via permmap while the enforce flag stays 1.
+EOF

@@ -1,0 +1,8 @@
+# Prebuilt exploit payload and archives are intentionally excluded.
+payload/y75_full
+*.zip
+
+# Local device logs, pstore dumps, and temporary scratch files.
+*.log
+*.txt.tmp
+_tmp*

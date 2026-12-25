@@ -1,0 +1,4 @@
+#!/system/bin/sh
+# Y75 daily root from Termux: attach to the live helper, or run one bring-up
+# through Shizuku (rish, uid 2000). RAM-only; reboot restores stock.
+exec /data/data/com.termux/files/usr/bin/rish -c 'PATH=/system/bin:/system/xbin /system/bin/sh /data/local/tmp/starter.sh'
