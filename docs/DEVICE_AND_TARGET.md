@@ -86,5 +86,6 @@ Struct facts verified for this kernel:
 | **C — active exploit** | Triggers CVE-2026-43499 and writes kernel memory | `y75_full credswap`, `y75_full permmap`; authorized device only, one attempt per boot |
 
 `rootme.sh` / `starter.sh` in `checkpoints/20261225_STABLE/` are Category C
-launchers. `payload/y75_full` is intentionally not published here; see
+launchers; `payload/y75_full` is the prebuilt Category C payload, reproducible
+with `tools/build.sh`. See
 [STABLE_CHECKPOINT_20261225.md](STABLE_CHECKPOINT_20261225.md) for hashes.

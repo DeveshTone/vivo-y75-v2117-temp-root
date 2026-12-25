@@ -7,30 +7,32 @@
 This checkpoint marks the daily-use root build: the Dec 23 proven exploit
 (`25260419…`) with a minimal helper-detach fix. The full zip is kept on the
 device at `/sdcard/Download/y75_rootkit_20261225_stable.zip` and unpacked at
-`/sdcard/Download/rootkit_dec25_stable/`; the exploit binary is not published
-in this repository.
+`/sdcard/Download/rootkit_dec25_stable/`; this repository publishes both the
+patched source and the prebuilt payload (`payload/y75_full`), with the full zip
+in `dist/y75_rootkit_20261225_stable.zip`.
 
 ## Artifacts and hashes
 
 | Artifact | SHA-256 |
 | :--- | :--- |
-| `payload/y75_full` (deployed, omitted from repo) | `01f287e591744389c317f64392743ed090a34035cd849ff2fb58e15541c49e42` |
+| `payload/y75_full` (deployed, in repo) | `01f287e591744389c317f64392743ed090a34035cd849ff2fb58e15541c49e42` |
 | `y75_rootkit_20261225_stable.zip` (device copy) | `ea10e3e7a2055fd4a35497fe472a707b62097c655db58b68fd00944a4d52eca7` |
 | `tmp/rootme.sh` | `6ebe95398d9367f2f042a6583fb2991df1de05560746956aecdb519ee89f1ac7` |
 | `tmp/starter.sh` | `3718928ab9bca875c5e996117d65c3319cbe26bf220b29541750981841093715` |
 | `termux/rootclient` | `fdaef4e764d34cdc060aa067e8d597d3f322f847fbf338b5f8893032ee9bdf27` |
 | Base proven build (Dec 23) | `2526041964337617c721eae337a39c58d04c16a4b57a09fe108c039b5c46bed5` |
 
-Reproducible build command (WSL, from the local `y75_diag` tree):
+Reproducible build command (from this repository, `./tools/build.sh`):
 
 ```sh
-aarch64-linux-gnu-gcc -O2 -I_old2526/src -Itargets/y75_389 -Ithird_party/zlib \
-  _old2526/src/entry.c _old2526/src/rootchain.c _old2526/src/slide.c \
-  _old2526/src/util.c _old2526/src/ro_slide.c _old2526/src/policy_blob_stub.S \
-  -o _bin_stable -static -pthread -Wl,--gc-sections \
-  -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function \
-  third_party/zlib/libz.a
+aarch64-linux-gnu-gcc -O2 -Isrc -Itargets/y75_389 -Ithird_party/zlib \
+  src/entry.c src/rootchain.c src/slide.c src/util.c src/ro_slide.c \
+  src/policy_blob_stub.S -o payload/y75_full -static -pthread \
+  -Wl,--gc-sections -Wno-unused-parameter -Wno-sign-compare \
+  -Wno-unused-function third_party/zlib/libz.a
 ```
+
+Verified bit-for-bit against `payload/y75_full` (SHA-256 `01f287e5…`).
 
 ## Failure diagnosed
 

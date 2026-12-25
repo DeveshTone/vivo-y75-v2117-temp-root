@@ -9,8 +9,10 @@ defensive analysis and cleaner scripts, subject to:
 2. **No persistence or flashing.** Do not propose boot/system/vendor writes,
    bootloader unlocks, OTA tampering or KernelSU/LKM persistence on this
    checkpoint.
-3. **No prebuilt exploit payload in git.** `payload/y75_full` and `*.zip` are
-   gitignored on purpose; publish hashes and reproducible build notes instead.
+3. **Keep builds reproducible.** Any change to `src/` must rebuild
+   `payload/y75_full` via `tools/build.sh`, refresh
+   `checkpoints/20261225_STABLE/MANIFEST.txt`, and update the pinned hash in
+   `README.md`, `NOTICE` and the relevant checkpoint doc.
 4. **Safety first.** Do not re-enable `;thermal=off`, `;charge_bypass=on`,
    `DISABLE_THERMAL_SERVICES=1` or `UNLOCK_FPS_THERMAL=true` in paired configs;
    do not kill `y75_full permmap` or `y75_full credswap` processes during a

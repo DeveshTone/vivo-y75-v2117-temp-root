@@ -52,22 +52,28 @@ owner's V2117 unit and is backed by hashes and logs.
 
 ## Quick build
 
-The exploit payload `payload/y75_full` is **intentionally not published here**.
-Build it locally from the patched `25260419` source checkpoint, then pin the
-SHA-256 below before installing. Reproducible static aarch64 build (WSL):
+The patched source (`src/`, `targets/y75_389/`, `third_party/zlib/`) and the
+prebuilt `payload/y75_full` are included, matching the device-specific repo
+convention (Corresponding Source + prebuilt payload). Rebuild reproducibly:
 
 ```sh
-aarch64-linux-gnu-gcc -O2 -I_old2526/src -Itargets/y75_389 -Ithird_party/zlib \
-  _old2526/src/entry.c _old2526/src/rootchain.c _old2526/src/slide.c \
-  _old2526/src/util.c _old2526/src/ro_slide.c _old2526/src/policy_blob_stub.S \
-  -o payload/y75_full -static -pthread -Wl,--gc-sections \
-  -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function \
-  third_party/zlib/libz.a
+./tools/build.sh
 ```
 
-Expected `payload/y75_full` SHA-256:
+Or compile directly:
+
+```sh
+aarch64-linux-gnu-gcc -O2 -Isrc -Itargets/y75_389 -Ithird_party/zlib \
+  src/entry.c src/rootchain.c src/slide.c src/util.c src/ro_slide.c \
+  src/policy_blob_stub.S -o payload/y75_full -static -pthread \
+  -Wl,--gc-sections -Wno-unused-parameter -Wno-sign-compare \
+  -Wno-unused-function third_party/zlib/libz.a
+```
+
+Pinned `payload/y75_full` SHA-256:
 `01f287e591744389c317f64392743ed090a34035cd849ff2fb58e15541c49e42`
-(full zip `ea10e3e7…`; base Dec 23 build `25260419…`).
+(full zip `dist/y75_rootkit_20261225_stable.zip` = `ea10e3e7…`; base Dec 23
+build `25260419…`). Verify all tracked files with `./tools/verify_hashes.sh`.
 
 ## Quick run (Termux + Shizuku)
 
@@ -119,10 +125,15 @@ targeted permissive; root `dmesg` 0 panic/oops/BUG lines; pstore unchanged;
 
 ```
 README.md, LICENSE, NOTICE, CONTRIBUTING.md
-docs/                              # device, OTA handoff, stability, setup, timeline
+src/                               # patched exploit + root helper source
+targets/y75_389/                   # device-specific target.h + offsets_389.json
+third_party/zlib/                  # cross-built libz.a, zlib.h, LICENSE
+payload/y75_full                   # prebuilt static aarch64 payload (01f287e5…)
+dist/y75_rootkit_20261225_stable.zip  # official full daily-use zip (ea10e3e7…)
 checkpoints/20261225_STABLE/       # install.sh, VERSION, MANIFEST.txt, termux/, tmp/
+docs/                              # device, OTA handoff, stability, setup, timeline
+tools/                             # build.sh, verify_hashes.sh
 ```
-`payload/y75_full` and `*.zip` are gitignored on purpose.
 
 ## License and attributions
 

@@ -10,7 +10,7 @@ Adapted from the local `TERMUX.md` for the 2026-12-25 stable checkpoint.
   for `/data/local/tmp/rootd.sock`).
 - `$PREFIX/bin/root-status`, `$PREFIX/bin/root-help`, `$PREFIX/bin/rootclient`.
 - `/data/local/tmp/y75_full`: patched static glibc exploit + helper
-  (SHA-256 `01f287e5…`; omitted from this repo).
+  (SHA-256 `01f287e5…`; included as `payload/y75_full` in this repo).
 - `/data/local/tmp/rootme.sh`, `starter.sh`, `root_policy.sh`, `rootsu` symlink,
   `allowed_uids`, `rootme_bootid`, `root_ok`, `rootd.sock`.
 
